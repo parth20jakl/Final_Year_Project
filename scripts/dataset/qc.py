@@ -40,7 +40,7 @@ def main() -> None:
     errors: dict[str, list] = collections.defaultdict(list)
     stats: dict = {"root": a.root, "splits": {}}
     hashes: dict[str, list[tuple[str, str]]] = {}
-    for split in ("train", "val", "test"):
+    for split in ("train", "val", "test") + (("test_gate",) if (base / "images" / "test_gate").is_dir() else ()):
         imgs = {p.stem: p for p in (base / "images" / split).glob("*.jpg")}
         lbls = {p.stem: p for p in (base / "labels" / split).glob("*.txt")}
         for k in set(imgs) - set(lbls):

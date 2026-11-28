@@ -26,6 +26,14 @@ Update 2026-11-28: keremberke has been deleted (Indian-only rule).
 | RTO office names in `configs/plate_codes.json` | Wikipedia contributors, [List of Regional Transport Office districts in India](https://en.wikipedia.org/wiki/List_of_Regional_Transport_Office_districts_in_India), revision 1387078165, retrieved 2026-11-27 | CC BY-SA 4.0: attribute, and share the adapted table under the same licence | plate decoding; code and office columns extracted, markup removed |
 | `AN01`, `AN02` | third-party listings (URLs in the JSON) | facts only, unverified | plate decoding |
 
+## Added 2026-11-29 (owner-supplied, dataset v6)
+| Component | Source | Licence as recorded in `dataset_extra/manifest_synced.csv` | Images used | Redistribute? |
+|---|---|---|---|---|
+| rf2_practice | Roboflow download supplied by the owner (project URL not recorded - add it) | CC BY 4.0, image-owner permission unverified (appear to be OLX listing photos) | 102 | No until permission is confirmed |
+| rf2_datacluster | Datacluster sample via Roboflow | treated as non-redistributable (stricter licence) | 13 | **No** |
+| owner street photos (`ThirdPass_Candidate_Annotations/images`) | taken by the project team | own photos; show real vehicles' number plates | 76 (test only) | No: privacy |
+| rf2_samarth, rf2_sonekar | owner-supplied | - | 0 (all duplicates, removed) | - |
+
 ## External candidates - licence check 2026-10-05 (metadata only, NOT downloaded)
 | Candidate | Size | Licence as listed | Verdict |
 |---|---|---|---|

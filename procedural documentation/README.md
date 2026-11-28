@@ -33,3 +33,4 @@ A record of exactly what was done, and how, for every task in this project. One 
 | `repo_push_to_github.md` | Pushed the project to GitHub for the team; what is and is not included | 2026-11-27 |
 | `phase1_step7_deletion_and_archive_dataset.md` | Foreign and unused files deleted; Indian-only `archive_dataset` extracted | 2026-11-28 |
 | `phase1_step8_label_fixes_yoloworld_v5.md` | YOLO-World annotation, label fixes, dataset_v5 frozen, setup guide | 2026-11-28 |
+| `phase1_step9_final_dataset_v6.md` | Extra data, deduplication, label review, final dataset_v6, cleanup | 2026-11-29 |

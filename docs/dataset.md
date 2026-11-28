@@ -43,7 +43,26 @@ See `docs/licensing.md`. Domain tags: `indian` (archives 2-6, Datacluster sample
 - Export: `python scripts/dataset/export_yolo.py --split v2 --include-auto --tag v2` -> `dataset/processed/yolo_v2`.
 - Pending human work: 407 images in `dataset/reports/review_queue.html` still need accept/reject decisions; ~300-500 own-gate test images still to be collected.
 
-## Update 2026-11-28: split v5 (CURRENT)
+## Update 2026-11-29: split v6 (CURRENT, final training dataset)
+- `dataset/frozen/dataset_v6.zip`, sha256 `7dad4abd3e893f9ff5bbbb7f32c9150fa961914317538fa66efee102884dfd34`.
+
+| Split | Images | Plates | Use |
+|---|---|---|---|
+| train | 2,679 | 2,907 | training |
+| val | 250 | 250 | model selection |
+| test | 314 | 375 | final accuracy (public / archive sources) |
+| test_gate | 76 | 89 | owner's own photos, never trained or tuned on (`anpr_gate_test.yaml`) |
+
+- 1,898 duplicate images removed (`reports/removed_duplicates_log.json`). `rf_nivu` and `rf_i5hub` and the extra "samarth"/"sonekar" sets were almost entirely copies.
+- Labels (`annotations/review_v6.json`): cross-checked with two out-of-fold detectors and YOLO-World; 264 boxes tightened or redrawn, 70 missing plates added, non-plate boxes removed; gate photos labelled from scratch.
+- Label policy: registration plates only (front, rear, mounted). Side-body repeats, fleet numbers, signboards and phone numbers are not plates.
+- Preprocessing: upright, 8-bit colour JPEG quality 92, long side <= 1280, no metadata, boxes clipped, boxes under 3 px dropped. No offline augmentation, brightness change or letterboxing (done identically at train and inference time).
+- Checks: QC no errors; no scene found in two splits (perceptual hash, CLIP + image alignment); zip loads and trains in Ultralytics 8.4.177 with 0 corrupt or missing labels; fresh export matches the zip byte for byte.
+- YOLO-World on all images finds 73% of labelled plates (82% precision), so it is a cross-check, not the source of labels (`annotations/yoloworld/`).
+- Build: `build_final.py`, `export_yolo.py --split v6 --include-auto --tag v6`, `qc.py --root dataset/processed/yolo_v6`, `freeze.py --tag v6 --name dataset_v6`.
+- Limits: boxes that both detectors agreed with were not all viewed; validation has no video frames; gate photos are street photos from one area (mostly MP13 plates), not an institutional gate camera; the 6-10k independent image target is not met. Duplicates counted in earlier dataset versions inflated their size.
+
+## Update 2026-11-28: split v5 (superseded)
 - `dataset/frozen/dataset_v5.zip`: train 4,287 (4,449 plates) / val 281 (315) / test 280 (305); QC no errors, 0 cross-split near-duplicates; sha256 `c274dea4453bd10e0664603a97b1a0ad54a7804cd825cc50810ea46b16fa08ba`.
 - `split_v5` = v4 with 159 images re-labelled or excluded (`dataset/annotations/label_fixes_v5.json`) and deleted images removed.
 - Build: `apply_label_fixes.py`, `export_yolo.py --split v5 --include-auto --tag v5`, `qc.py --root dataset/processed/yolo_v5`, `freeze.py --tag v5 --name dataset_v5`.

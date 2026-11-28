@@ -33,3 +33,11 @@ Owner instruction: commit and push the day's changes.
 Contents: Phase 1 steps 7 and 8 (foreign and unused file removal, `archive_dataset` extraction, label fixes, YOLO-World annotation script, dataset_v5 records), `docs/setup_android_colab.md`, `requirements-local-gpu.txt`, the updated Colab notebook (dataset_v5, token from Colab Secrets), and removal of `requirements.txt` and five one-off scripts (still in git history).
 
 `.venv-gpu/` was added to `.gitignore`.
+
+## Update 2026-11-29: third push
+Owner instruction: push to Git.
+1. `git fetch`; `master` was level with `origin/master`.
+2. Searched the changed and new files for keys, tokens, email addresses and local user paths: none found. Largest file: 13 KB.
+3. Tests passed, scripts parse, the notebook has no saved outputs. Committed on `master` and ran `git push origin master`.
+
+Contents: Phase 1 step 9 (dataset_v6 records, build, duplicate removal, review-tool and cleanup scripts), gate test split support in `export_yolo.py` and `qc.py`, settings, setup guide and Colab notebook pointed to dataset_v6.
