@@ -4,9 +4,10 @@ project:
   seed: 42
   class_names: [license_plate]
 dataset:
-  version: v6            # final: Indian plates only, deduplicated, labels reviewed (docs/dataset.md)
-  split_file: dataset/splits/split_v6.json
-  yolo_root: dataset/processed/yolo_v6
+  version: v7            # v6 plus offline augmentation of train only (docs/dataset.md); v6 stays for the ablation
+  split_file: dataset/splits/split_v6.json   # v7 uses the same split
+  yolo_root: dataset/processed/yolo_v7
+  base_version: v6
   imgsz: 640
   max_side_export: 1280
 compute:

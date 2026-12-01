@@ -43,12 +43,32 @@ See `docs/licensing.md`. Domain tags: `indian` (archives 2-6, Datacluster sample
 - Export: `python scripts/dataset/export_yolo.py --split v2 --include-auto --tag v2` -> `dataset/processed/yolo_v2`.
 - Pending human work: 407 images in `dataset/reports/review_queue.html` still need accept/reject decisions; ~300-500 own-gate test images still to be collected.
 
-## Update 2026-11-29: split v6 (CURRENT, final training dataset)
-- `dataset/frozen/dataset_v6.zip`, sha256 `7dad4abd3e893f9ff5bbbb7f32c9150fa961914317538fa66efee102884dfd34`.
+## Update 2026-12-01: dataset_v7 (CURRENT, training dataset)
+- `dataset/frozen/dataset_v7.zip`, sha256 `f4289cd0993a7a0f124d5ce3fdeaafdea220fa88952342ccf09e785e8d4db666`. v6 plus offline augmentation of **train only**; same split.
+
+| Split | Images | Plates |
+|---|---|---|
+| train | 9,984 (2,679 originals + 7,305 augmented) | 10,750 |
+| val | 250 | 250 |
+| test | 314 | 375 |
+| test_gate | 76 | 89 |
+
+- Operations: horizontal flip, random crop that never cuts a plate (zoom-out fallback), hue/saturation/value, gamma, contrast, median blur, motion blur, noise, JPEG compression. Seed 42; per-image list in `augment_log.json` inside the zip.
+- Variants per original: 3; 2 for look-alike groups of 5-14 images; 1 for groups of 15 or more.
+- Safety: blur and noise limited by plate size; stacked changes that wash out a plate are redrawn.
+- val, test and test_gate are byte-identical to v6.
+- Augmentation adds variety, **not new independent data**: the independent count is still the v6 count.
+- Mirrored plate text is not a real plate: do not use augmented images for OCR.
+- Training: keep online augmentation modest (e.g. `hsv_s=0.35`, `hsv_v=0.2`), with identical settings for each baseline and its distilled student. Compare v6 against v7 at equal training steps for the ablation.
+- Checks: QC no errors; `check_annotations.py` on all 10,624 images with every augmented box recomputed from its original; Ultralytics label scan with 0 missing or corrupt; 1-epoch smoke test and both evaluations run.
+- Build: `augment.py --base v6 --tag v7`, `qc.py --root dataset/processed/yolo_v7`, `freeze.py --tag v7 --name dataset_v7`, `check_annotations.py dataset/frozen/dataset_v7.zip`.
+
+## Update 2026-11-29: split v6 (base of v7; use for the no-augmentation ablation)
+- `dataset/frozen/dataset_v6.zip`, sha256 `a4518381c41233918b8d5aca911e6b71de47988d56abfe75ff379185c541ad5e` (rebuilt 2026-12-01 after widening 6 clipped boxes and removing 1 sign box, all in train; split unchanged).
 
 | Split | Images | Plates | Use |
 |---|---|---|---|
-| train | 2,679 | 2,907 | training |
+| train | 2,679 | 2,906 | training |
 | val | 250 | 250 | model selection |
 | test | 314 | 375 | final accuracy (public / archive sources) |
 | test_gate | 76 | 89 | owner's own photos, never trained or tuned on (`anpr_gate_test.yaml`) |

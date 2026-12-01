@@ -48,3 +48,10 @@ weights/
 .venv-train/
 # local GPU venv (YOLO-World annotation)
 .venv-gpu/
+
+# Android app (build output and machine settings)
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties

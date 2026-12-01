@@ -58,9 +58,9 @@ mid-range phone can be borrowed, benchmark on both; otherwise state the limitati
 ## C. First Colab run
 
 Before starting: the repository on GitHub contains the latest notebook and scripts (push them first), and
-`dataset_v6.zip` exists in `dataset/frozen/`.
+`dataset_v7.zip` exists in `dataset/frozen/`.
 
-1. **Drive:** upload `dataset/frozen/dataset_v6.zip` into the dataset folder named in the notebook (`FOLDER_ID`).
+1. **Drive:** upload `dataset/frozen/dataset_v7.zip` into the dataset folder named in the notebook (`FOLDER_ID`).
    Share that folder only with named accounts.
 2. **GitHub token** (the repository is private). The repository owner opens GitHub > Settings > Developer settings >
    Personal access tokens > Fine-grained tokens > Generate:
@@ -76,6 +76,6 @@ Before starting: the repository on GitHub contains the latest notebook and scrip
 | Problem | Fix |
 |---|---|
 | clone fails with 403 / not found | token expired, wrong repository, or notebook access off |
-| `dataset_v6.zip not visible` | upload it to the folder, or share the folder with the Colab account |
+| `dataset_v7.zip not visible` | upload it to the folder, or share the folder with the Colab account |
 | checksum mismatch | upload was incomplete; upload again |
 | no A100 | choose another GPU for the smoke run and note it |

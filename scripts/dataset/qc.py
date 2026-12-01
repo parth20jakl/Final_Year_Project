@@ -60,7 +60,7 @@ def main() -> None:
             ws.append(w)
             hs.append(h)
             hl.append((k, dhash(im)))
-            rec = src.get(k, {})
+            rec = src.get(k.split("__")[0], {})  # "<id>__<recipe>" = augmented copy of <id>
             by_source[rec.get("source", "?")] += 1
             by_label_source[rec.get("label_source", "?")] += 1
             if k not in lbls:

@@ -34,3 +34,5 @@ A record of exactly what was done, and how, for every task in this project. One 
 | `phase1_step7_deletion_and_archive_dataset.md` | Foreign and unused files deleted; Indian-only `archive_dataset` extracted | 2026-11-28 |
 | `phase1_step8_label_fixes_yoloworld_v5.md` | YOLO-World annotation, label fixes, dataset_v5 frozen, setup guide | 2026-11-28 |
 | `phase1_step9_final_dataset_v6.md` | Extra data, deduplication, label review, final dataset_v6, cleanup | 2026-11-29 |
+| `phase1_step10_augmentation_v7.md` | Offline augmentation, annotation check, 7 label fixes, dataset_v7 | 2026-12-01 |
+| `phase5_step1_android_ui.md` | Android app UI from Figma, Excel database, sign-in, plate decoder, tests | 2026-12-01 |

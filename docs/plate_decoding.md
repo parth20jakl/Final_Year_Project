@@ -1,6 +1,8 @@
 # Number plate decoding and entry log
 
-Requirement from the project owner (2026-11-27). Status: **specified, not yet implemented**.
+Requirement from the project owner (2026-11-27). Status: **decoder implemented in the Android app (2026-12-01)**, see `android_app.md`; OCR not connected.
+
+Owner change 2026-12-01: the log is stored in an **Excel (.xlsx) file that serves as the database** (this replaces "CSV first" below), with sign-in by ID or phone number and approval of returning visitors.
 
 ## 1. Goal
 
